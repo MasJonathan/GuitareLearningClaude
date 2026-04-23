@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Learning</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Main Menu -->
+        <section id="page-menu" class="page active">
+            <h1>Guitar Learning</h1>
+            <p class="subtitle">Apprenez les notes et accords de la guitare</p>
+            <div class="menu-grid">
+                <button class="menu-item" data-target="page-notes-settings">
+                    <span class="menu-icon">N</span>
+                    <span class="menu-title">Notes</span>
+                    <span class="menu-desc">Reconnaître les notes sur le manche</span>
+                </button>
+                <button class="menu-item" data-target="page-chords-settings">
+                    <span class="menu-icon">A</span>
+                    <span class="menu-title">Accords</span>
+                    <span class="menu-desc">Reconnaître les positions d'accords</span>
+                </button>
+                <button class="menu-item" data-target="page-learn">
+                    <span class="menu-icon">L</span>
+                    <span class="menu-title">Apprendre</span>
+                    <span class="menu-desc">Explorer les notes et accords</span>
+                </button>
+                <button class="menu-item" data-target="page-history">
+                    <span class="menu-icon">H</span>
+                    <span class="menu-title">Historique</span>
+                    <span class="menu-desc">Consulter vos scores</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Notes Settings -->
+        <section id="page-notes-settings" class="page">
+            <header class="page-header">
+                <button class="back-btn" data-target="page-menu">&larr; Retour</button>
+                <h2>Mode Notes - Paramètres</h2>
+            </header>
+            <div class="settings">
+                <div class="setting-group">
+                    <label>Durée de la partie</label>
+                    <div class="chip-group" data-setting="duration">
+                        <button class="chip active" data-value="60">1 min</button>
+                        <button class="chip" data-value="120">2 min</button>
+                        <button class="chip" data-value="180">3 min</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Case de départ: <span id="notes-fret-start-value">0</span></label>
+                    <input type="range" id="notes-fret-start" min="0" max="12" value="0">
+                </div>
+                <div class="setting-group">
+                    <label>Case de fin: <span id="notes-fret-end-value">12</span></label>
+                    <input type="range" id="notes-fret-end" min="0" max="12" value="12">
+                </div>
+                <div class="setting-group">
+                    <label>Corde de départ: <span id="notes-string-start-value">1</span> (aiguë)</label>
+                    <input type="range" id="notes-string-start" min="1" max="6" value="1">
+                </div>
+                <div class="setting-group">
+                    <label>Corde de fin: <span id="notes-string-end-value">6</span> (grave)</label>
+                    <input type="range" id="notes-string-end" min="1" max="6" value="6">
+                </div>
+                <button class="primary-btn" id="start-notes-game">Commencer</button>
+            </div>
+        </section>
+
+        <!-- Chords Settings -->
+        <section id="page-chords-settings" class="page">
+            <header class="page-header">
+                <button class="back-btn" data-target="page-menu">&larr; Retour</button>
+                <h2>Mode Accords - Paramètres</h2>
+            </header>
+            <div class="settings">
+                <div class="setting-group">
+                    <label>Durée de la partie</label>
+                    <div class="chip-group" data-setting="duration">
+                        <button class="chip active" data-value="60">1 min</button>
+                        <button class="chip" data-value="120">2 min</button>
+                        <button class="chip" data-value="180">3 min</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Notes fondamentales</label>
+                    <div class="chip-group multi" id="chord-roots">
+                        <button class="chip active" data-value="C">C</button>
+                        <button class="chip active" data-value="D">D</button>
+                        <button class="chip active" data-value="E">E</button>
+                        <button class="chip active" data-value="F">F</button>
+                        <button class="chip active" data-value="G">G</button>
+                        <button class="chip active" data-value="A">A</button>
+                        <button class="chip active" data-value="B">B</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Qualité</label>
+                    <div class="chip-group multi" id="chord-qualities">
+                        <button class="chip active" data-value="maj">Majeur</button>
+                        <button class="chip" data-value="min">Mineur</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Altérations</label>
+                    <div class="chip-group multi" id="chord-accidentals">
+                        <button class="chip active" data-value="natural">Naturel</button>
+                        <button class="chip" data-value="sharp">Dièse (#)</button>
+                        <button class="chip" data-value="flat">Bémol (b)</button>
+                    </div>
+                </div>
+                <button class="primary-btn" id="start-chords-game">Commencer</button>
+            </div>
+        </section>
+
+        <!-- Game Page -->
+        <section id="page-game" class="page">
+            <header class="game-header">
+                <button class="back-btn" id="quit-game">&larr; Quitter</button>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Temps</span>
+                        <span class="stat-value" id="game-time">1:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="game-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Tentatives</span>
+                        <span class="stat-value" id="game-attempts">0</span>
+                    </div>
+                </div>
+            </header>
+            <div class="game-prompt" id="game-prompt"></div>
+            <div class="fretboard-container" id="fretboard-container"></div>
+            <div class="answers" id="answers"></div>
+            <div class="feedback" id="feedback"></div>
+        </section>
+
+        <!-- End Screen -->
+        <section id="page-end" class="page">
+            <h2>Partie terminée!</h2>
+            <div class="result-card">
+                <div class="result-score" id="end-score">0</div>
+                <div class="result-label">Bonnes réponses</div>
+                <div class="result-details" id="end-details"></div>
+            </div>
+            <div class="end-actions">
+                <button class="primary-btn" id="play-again">Rejouer</button>
+                <button class="secondary-btn" data-target="page-history">Voir l'historique</button>
+                <button class="secondary-btn" data-target="page-menu">Menu principal</button>
+            </div>
+        </section>
+
+        <!-- Learn -->
+        <section id="page-learn" class="page">
+            <header class="page-header">
+                <button class="back-btn" data-target="page-menu">&larr; Retour</button>
+                <h2>Apprendre</h2>
+            </header>
+            <div class="learn-tabs">
+                <button class="chip active" data-learn-tab="notes">Notes sur le manche</button>
+                <button class="chip" data-learn-tab="chords">Accords</button>
+            </div>
+            <div id="learn-notes-panel" class="learn-panel active">
+                <div class="setting-group">
+                    <label>Afficher: <span id="learn-filter-label">Toutes les notes</span></label>
+                    <div class="chip-group" id="learn-note-filter">
+                        <button class="chip active" data-value="all">Toutes</button>
+                        <button class="chip" data-value="naturals">Naturelles</button>
+                        <button class="chip" data-value="C">C</button>
+                        <button class="chip" data-value="D">D</button>
+                        <button class="chip" data-value="E">E</button>
+                        <button class="chip" data-value="F">F</button>
+                        <button class="chip" data-value="G">G</button>
+                        <button class="chip" data-value="A">A</button>
+                        <button class="chip" data-value="B">B</button>
+                    </div>
+                </div>
+                <div class="fretboard-container" id="learn-fretboard"></div>
+            </div>
+            <div id="learn-chords-panel" class="learn-panel">
+                <div class="setting-group">
+                    <label>Accord</label>
+                    <div class="chip-group" id="learn-chord-picker"></div>
+                </div>
+                <div class="fretboard-container" id="learn-chord-fretboard"></div>
+                <div class="chord-caption" id="learn-chord-caption"></div>
+            </div>
+        </section>
+
+        <!-- History -->
+        <section id="page-history" class="page">
+            <header class="page-header">
+                <button class="back-btn" data-target="page-menu">&larr; Retour</button>
+                <h2>Historique</h2>
+                <button class="danger-btn" id="clear-history">Effacer</button>
+            </header>
+            <div class="history-list" id="history-list"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
